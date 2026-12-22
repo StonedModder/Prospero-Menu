@@ -244,7 +244,7 @@ The FTP share is on **port 2122**, rooted at `/data/ProsperoMenu/share`.
 
 ## Firmware
 
-ProsperoMenu carries offset profiles for firmware 1.00 to 13.60
+ProsperoMenu carries offset profiles for firmware 1.00 to 13.60, 14.00 and 14.22
 ([vendor/firmware-provenance.json](vendor/firmware-provenance.json)). This release
 has only been tested on 13.60 hardware. When you report a problem, include your
 firmware version, what you did and what happened.

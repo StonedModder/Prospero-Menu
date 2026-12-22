@@ -3,9 +3,9 @@
   "coordinateSystem": "SDK kernel DATA base; kstuff fields below 3.00 normalized by -0x1010000",
   "anchorEvidence": "https://github.com/EchoStretch/kstuff-lite/blob/48cd2c4ce62aa9ca0c2cc014c1e512f276ae7c17/prosper0gdb/r0gdb.c#L1719-L1728",
   "validation": {
-    "total": 67,
+    "total": 69,
     "existingProfilesUnchanged": 14,
-    "additionalCandidates": 53,
+    "additionalCandidates": 55,
     "matchesPinnedSdkV043": true,
     "matchesBundledKstuff111RelevantOffsets": true
   },
@@ -13,7 +13,7 @@
     "Offsets cover ProsperoMenu profile fields, not full feature compatibility.",
     "Pre-3.00 tables require documented anchor conversion.",
     "Relapse availability is not a prerequisite for post-jailbreak ProsperoMenu profile evidence.",
-    "No PS5 14.00+ profile was found in the reviewed primary repositories.",
+    "14.00 and 14.22 use newer SDK, kstuff-ng and ftpsrv sources than the pinned archives. SDK v0.43 has no 14.xx support; build with v0.50 or newer for these.",
     "ShellUI API, package/save ABI, game modules and component behavior still require hardware checks."
   ],
   "firmwares": [
@@ -1691,6 +1691,56 @@
         "pager": "https://github.com/ps5-payload-dev/ftpsrv/blob/23737c4738d15b9b9b036665bbf008d8fd6d82d2/self-prospero.c"
       },
       "kstuffTableSha256": "64c5819c481b1b86d495a8e4db56046bb7d981fffe739d40e30b592343f3a57c"
+    },
+    {
+      "firmware": "14.00",
+      "code": "0x14000000",
+      "updateBit": 67,
+      "status": "compatibility-untested",
+      "offsets": {
+        "allproc": 42835616,
+        "sysentvec": 14605752,
+        "sysentvecPs4": 14606152,
+        "cryptSingletonArray": 48094832,
+        "sysents": 1812528,
+        "sysentsPs4": 1777568,
+        "security": 14303332,
+        "rootvnode": 51754256,
+        "textDelta": 13500416,
+        "pagerTable": 14761472
+      },
+      "kstuffAnchorAdjustment": 0,
+      "sourceUrls": {
+        "kernel": "https://github.com/ps5-payload-dev/sdk/blob/4122b714c7e7a9449d403812b9d640bf7a55af3f/crt/kernel.c",
+        "kstuff": "https://github.com/EchoStretch/kstuff-ng/blob/da1542698e21445d639aa69c604c1f80921ebb80/src/core/offsets/14_00.h",
+        "pager": "https://github.com/ps5-payload-dev/ftpsrv/blob/0bda5c683eb6f880a948ae3406f70db34cfee346/src/self-prospero.c"
+      },
+      "kstuffTableSha256": "cb66793f8b11cc78d21c6d9794a93f8c8d8382b810e0d5ba61493a6ea342760b"
+    },
+    {
+      "firmware": "14.22",
+      "code": "0x14220000",
+      "updateBit": 68,
+      "status": "compatibility-untested",
+      "offsets": {
+        "allproc": 42835616,
+        "sysentvec": 14605752,
+        "sysentvecPs4": 14606152,
+        "cryptSingletonArray": 48094832,
+        "sysents": 1812816,
+        "sysentsPs4": 1777856,
+        "security": 14303332,
+        "rootvnode": 51754256,
+        "textDelta": 13500416,
+        "pagerTable": 14761472
+      },
+      "kstuffAnchorAdjustment": 0,
+      "sourceUrls": {
+        "kernel": "https://github.com/ps5-payload-dev/sdk/blob/4122b714c7e7a9449d403812b9d640bf7a55af3f/crt/kernel.c",
+        "kstuff": "https://github.com/EchoStretch/kstuff-ng/blob/da1542698e21445d639aa69c604c1f80921ebb80/src/core/offsets/14_22.h",
+        "pager": "https://github.com/ps5-payload-dev/ftpsrv/blob/0bda5c683eb6f880a948ae3406f70db34cfee346/src/self-prospero.c"
+      },
+      "kstuffTableSha256": "1b702ea003e57b36249666fcc66787e1b8a579f8e424886cbc190f275b937c27"
     }
   ],
   "sourceArchives": [
