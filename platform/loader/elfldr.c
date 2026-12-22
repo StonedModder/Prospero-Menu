@@ -423,6 +423,45 @@ elfldr_rfork_entry(void* progname) {
 
 
 /**
+ * Run a stopped process until addr, then restore the original instruction.
+ **/
+static int
+elfldr_break_at(pid_t pid, intptr_t addr) {
+  uint8_t int3instr = 0xcc;
+  uint8_t orginstr;
+  struct reg r;
+
+  if(kernel_mprotect(pid, addr, PAGE_SIZE, PROT_READ | PROT_WRITE | PROT_EXEC) ||
+     pt_copyout(pid, addr, &orginstr, sizeof(orginstr)) ||
+     pt_copyin(pid, &int3instr, addr, sizeof(int3instr)) ||
+     pt_continue(pid, SIGCONT) || pt_wait_stop(pid, SIGTRAP, 2000) ||
+     pt_getregs(pid, &r) || r.r_rip != (uint64_t)addr+1) {
+    return -1;
+  }
+  return pt_copyin(pid, &orginstr, addr, sizeof(orginstr));
+}
+
+
+/**
+ * Let the kernel relocate the process. 14.xx breaks when syscall 599 is
+ * injected, so let libkernel make the call and stop just after it (same
+ * offsets as ps5-payload-dev/elfldr).
+ **/
+static int
+elfldr_relocate(pid_t pid) {
+  intptr_t entry;
+
+  if(kernel_get_fw_version() < 0x14000000) {
+    return pt_syscall(pid, 599) ? -1 : 0;
+  }
+  if(!(entry=kernel_dynlib_entry_addr(pid, 1))) {
+    return -1;
+  }
+  return elfldr_break_at(pid, entry + 15);
+}
+
+
+/**
  * Execute an ELF inside a new process.
  **/
 
@@ -465,7 +504,7 @@ elfldr_spawn(const char* cwd, int stdio, uint8_t* elf, const char* name, size_t 
   // The proc is now in the STOP state, with the instruction pointer pointing
   // at the libkernel entry. Let the kernel assign process parameters accessed
   // via sceKernelGetProcParam()
-  if(pt_syscall(pid, 599)) {
+  if(elfldr_relocate(pid)) {
     LOG_PT_PERROR(pid, "sys_dynlib_process_needed_and_relocate");
     pt_detach(pid, SIGKILL);
     return -1;
@@ -480,7 +519,7 @@ elfldr_spawn(const char* cwd, int stdio, uint8_t* elf, const char* name, size_t 
     pt_detach(pid, SIGKILL);
     return -1;
   }
-  brkpoint += 58;// offset to invocation of main()
+  brkpoint += kernel_get_fw_version() < 0x14000000 ? 58 : 63;// offset to invocation of main()
 
   if(kernel_mprotect(pid, brkpoint, PAGE_SIZE, PROT_READ | PROT_WRITE | PROT_EXEC)) {
     LOG_PUTS("kernel_mprotect failed");

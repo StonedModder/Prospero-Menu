@@ -3,7 +3,8 @@
 Toolchain: Node.js 24 or newer, Zig 0.14.1 and the
 [PS5 Payload SDK v0.43](https://github.com/ps5-payload-dev/sdk/releases/tag/v0.43).
 The scripts drive Zig's Clang and LLD against the PS5 SDK, not the host libc.
-Windows and Linux both work.
+Windows and Linux both work. SDK v0.43 does not support firmware 14.xx; use v0.50 or
+newer for a build that has to run there.
 
 ## Inputs
 
